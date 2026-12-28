@@ -1,13 +1,13 @@
 export const site = {
-    brand: 'HiringTrust',
-    icon: '/img/logo.webp',
-    logo: '/img/logo.webp',
+    brandName: 'HiringTrust',
+    icon: '/src/assets/images/logo/icon.webp',
+    logo: '/src/assets/images/logo/logo.webp',
     nav: [
-        {id: 'home', label: 'Home'},
-        {id: 'about', label: 'About'},
-        {id: 'stack', label: 'Stack'},
-        {id: 'projects', label: 'Projects'},
-        {id: 'contact', label: 'Contact'},
+        {id: 'home', label: 'Home', path:'/'},
+        {id: 'findJob', label: 'Find jobs', path:'/findJobs'},
+        {id: 'forEmployers', label: 'For employers', path:'/forEmployers'},
+        {id: 'pricing', label: 'Pricing', path:'/pricing'},
+        {id: 'signIn', label: 'Sign in', path:'/signIn'},
     ],
 
     howItWorks: [
