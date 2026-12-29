@@ -34,7 +34,7 @@ const Header = () => {
                         to={path}
                         key={id}
                         onClick={() => setIsOpen(false)}
-                        className={({isActive}) => `${isActive ? 'bg-trust rounded-[10px] py-2 px-2 md:bg-transparent md:rounded-none md:border-b-2 md:border-active'  : 'md:opacity-75'} py-2 px-2 `}>
+                        className={({isActive}) => `${isActive ? 'bg-trust rounded-[10px] py-2 px-2 md:bg-transparent md:rounded-none md:border-b-2 md:border-active'  : 'md:opacity-75 md:hover-link'} py-2 px-2 `}>
                         {label}
                     </NavLink>
                 ))}

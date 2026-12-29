@@ -10,7 +10,7 @@ const Button = ({ children, variant = 'primary', rounded='rounded-lg', className
         // Button Section
         <button
             type="button"
-            className={`${rounded} rounded-lg px-4 py-2 font-semibold ${variants[variant]} ${className}`}
+            className={`${rounded} rounded-lg px-4 py-2 md:px-10  font-semibold ${variants[variant]} ${className}`}
             {...props}
         >
             {children}
