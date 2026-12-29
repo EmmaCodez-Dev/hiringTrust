@@ -20,7 +20,7 @@ const Header = () => {
                     onClick={() => setIsOpen(!isOpen)}
                     aria-expanded={isOpen}
                 >
-                    {isOpen ? <X/> : <Menu/>}
+                    {isOpen ? <X size={35}/> : <Menu size={35}/>}
                 </button>
             </div>
 
