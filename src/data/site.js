@@ -11,17 +11,17 @@ export const site = {
     ],
 
     howItWorks: [
-        {
+        {num:'1',
             title: 'Post or find a job',
             description: 'Every employer is checked first.',
         },
-        {
+        {num:'2',
             title: 'Apply and track',
-            description: 'Status updates reach you instantly'
+            description: 'Status updates reach you instantly.'
         },
-        {
+        {num:'3',
             title: 'Interview and hire',
-            description: 'Pick a time, get an offer'
+            description: 'Pick a time, meet, get an offer.'
         }
     ]
 
