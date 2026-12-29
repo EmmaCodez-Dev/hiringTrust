@@ -1,7 +1,7 @@
 const ListRows = ({rows}) => {
     return (
         // Box Section
-        <div className="mt-4 flex flex-col gap- justify-center rounded-[10px] border border-line px-3 py-[20px]">
+        <div className="mt-4 bg-white  flex flex-col justify-center rounded-[10px] border border-line px-3 py-[20px]">
             {rows.map(({id, title, text, action}, index) => (
                 <div key={id}>
                     {/* Divider Section */}
