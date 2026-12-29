@@ -27,5 +27,15 @@
     &:hover {
         color: var(--color-active);
         opacity: 1;
+        transition: 0.2s ease-in-out;
+    }
+}
+@utility hover-view {
+    transition: color 150ms, opacity 150ms;
+
+    &:hover {
+        background-color: var(--color-mint);
+        opacity: 1;
+        transition: 0.2s ease-in-out;
     }
 }
