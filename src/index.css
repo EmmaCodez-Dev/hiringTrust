@@ -1,14 +1,31 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
+* {
+    a {
+        cursor: pointer;
+    }
+
+}
+
 @theme {
-  --font-sans: "Poppins", system-ui, sans-serif;
-  --color-ink: #10233F;
-  --color-trust: #0F7B5F;
-  --color-mint: #E1F3EC;
-  --color-gold: #E8A317;
-  --color-danger: #B83A3A;
-  --color-paper: #F4F7F6;
-  --color-muted: #5B6B7F;
-  --color-line: #D9E2E0;
+    --font-sans: "Poppins", system-ui, sans-serif;
+    --color-ink: #10233F;
+    --color-trust: #0F7B5F;
+    --color-mint: #E1F3EC;
+    --color-gold: #E8A317;
+    --color-danger: #B83A3A;
+    --color-paper: #F4F7F6;
+    --color-muted: #5B6B7F;
+    --color-line: #D9E2E0;
+    --color-active: #35D3A4;
+}
+
+@utility hover-link {
+    transition: color 150ms, opacity 150ms;
+
+    &:hover {
+        color: var(--color-active);
+        opacity: 1;
+    }
 }

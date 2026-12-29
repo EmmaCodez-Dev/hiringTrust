@@ -8,10 +8,10 @@ const Header = () => {
 
     return (
         // Navbar Section
-        <header className="relative bg-ink p-4 text-white md:flex md:items-center md:justify-between md:px-12.5">
+        <header className="relative bg-ink p-4 text-paper md:flex md:items-center md:justify-between md:px-12.5 sticky top-0">
             <div className="flex items-center justify-between">
                 <Link to={'/'}>
-                    <img src={site.logo} alt="logo" className={'w-30'}/>
+                    <img src={site.logo} alt="logo" className={'w-35 md:w-45 '}/>
 
                 </Link>
                 <button
@@ -34,7 +34,7 @@ const Header = () => {
                         to={path}
                         key={id}
                         onClick={() => setIsOpen(false)}
-                        className={({isActive}) => `${isActive ? 'bg-trust rounded-[10px] py-2 px-2' : 'md:opacity-75'} py-2 px-2 `}>
+                        className={({isActive}) => `${isActive ? 'bg-trust rounded-[10px] py-2 px-2 md:bg-transparent md:rounded-none md:border-b-2 md:border-active'  : 'md:opacity-75'} py-2 px-2 `}>
                         {label}
                     </NavLink>
                 ))}
