@@ -9,7 +9,7 @@ const ForEmployers = () => {
             <p className={'mt-1 text-sm'}>Post jobs, sort applicants and book interview in one place.</p>
             <NavLink to={'/for-employers'} >
 
-                <Button className={'cursor-pointer mt-5 mb-5'}>Post your first job</Button>
+                <Button className={'cursor-pointer mt-5 mb-15  '}>Post your first job</Button>
             </NavLink>
         </div>);
 };

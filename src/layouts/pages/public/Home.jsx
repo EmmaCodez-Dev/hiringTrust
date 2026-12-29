@@ -4,12 +4,12 @@ import FeaturedJobs from "../../../Components/home/FeaturedJobs.jsx";
 import ForEmployers from "../../../Components/home/ForEmployers.jsx";
 
 const Home = () => {
-    return (<div className={' bg-paper'}>
+    return (<main className={' bg-paper'}>
         <Hero/>
         <HowItWork/>
         <FeaturedJobs/>
         <ForEmployers/>
-    </div>);
+    </main>);
 };
 
 export default Home;

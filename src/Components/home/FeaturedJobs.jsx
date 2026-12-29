@@ -3,13 +3,17 @@ import Tag from '../ui/Tag.jsx'
 import ListCard from '../ui/ListCard.jsx'
 import {site} from '../../data/site.js'
 import formatMoney from '../../data/formatMoney.js'
+import {Link} from "react-router-dom";
 
 const FeaturedJobs = () => {
-    const rows = site.featuredJobs.map(({title, description, pay, currency}, index) => ({
-        id: index,
+    const rows = site.featuredJobs.map(({id, title, company,location, pay, currency} ) => ({
+        id,
         title,
-        text: `${description}, ${formatMoney(pay, currency)} a month`,
-        action: <Tag variant="viewJob">View job</Tag>,
+        text: `${company}, ${location}, ${formatMoney(pay, currency)} a month`,
+        action: <Link to={`/jobs/${id}`}>
+            <Tag variant="viewJob">View job</Tag>
+        </Link>
+
     }))
 
     return (
@@ -19,6 +23,7 @@ const FeaturedJobs = () => {
 
             {/* List Section */}
             <ListCard rows={rows}/>
+
         </section>
     )
 }

@@ -7,8 +7,9 @@ const Header = () => {
     const [isOpen, setIsOpen] = useState(false)
 
     return (
+        
         // Navbar Section
-        <header className="relative bg-ink p-4 text-paper md:flex md:items-center md:justify-between md:px-12.5 sticky top-0">
+        <header className="bg-ink  z-50 p-4 text-paper md:flex md:items-center md:justify-between md:px-12.5  sticky top-0">
             <div className="flex items-center justify-between">
                 <Link to={'/'}>
                     <img src={site.logo} alt="logo" className={'w-35 md:w-45 '}/>
