@@ -1,11 +1,11 @@
 import {useParams, Link} from 'react-router-dom'
-import {site} from '../../../data/site.js'
-import Title from "../../../Components/ui/Title.jsx";
-import ListCard from "../../../Components/ui/ListCard.jsx";
+import {site} from '../../data/site.js'
+import Title from "../../Components/ui/Title.jsx";
+import ListCard from "../../Components/ui/ListCard.jsx";
 
-import Verified from "../../../Components/ui/Verified.jsx";
+import Verified from "../../Components/ui/Verified.jsx";
 // import formatMoney from '../../../data/formatMoney.js'
-import Button from "../../../Components/ui/Button.jsx";
+import Button from "../../Components/ui/Button.jsx";
 
 const JobDetail = () => {
     const {id} = useParams()

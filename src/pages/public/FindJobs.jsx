@@ -1,7 +1,7 @@
 import {useState} from 'react'
-import {site} from '../../../data/site.js'
-import SearchBar from '../../../Components/ui/SearchBar.jsx'
-import JobList from '../../../Components/jobs/JobList.jsx'
+import {site} from '../../data/site.js'
+import SearchBar from '../../Components/ui/SearchBar.jsx'
+import JobList from '../../Components/jobs/JobList.jsx'
 
 const FindJobs = () => {
     const [search, setSearch] = useState('')

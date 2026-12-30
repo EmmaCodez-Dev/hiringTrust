@@ -2,8 +2,10 @@ import {useState} from 'react'
 import {Menu, X} from 'lucide-react'
 import {site} from "../../data/site.js";
 import {Link, NavLink} from 'react-router-dom'
+import { useAuth } from "../../context/AuthContext.jsx";
 
 const Header = () => {
+    const { user, logout } = useAuth();
     const [isOpen, setIsOpen] = useState(false)
 
     return (
