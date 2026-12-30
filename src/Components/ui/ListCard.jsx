@@ -9,7 +9,7 @@ const ListRows = ({rows}) => {
 
                     {/* Row Section */}
                     <div className="flex items-center justify-between gap-5 ">
-                        <span className={'w-[70%]'}>
+                        <span className={'w-[65%]'}>
                             <h3 className="font-bold text-ink">{title}</h3>
                             <p className="text-[13px] text-muted">{text}</p>
                         </span>

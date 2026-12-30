@@ -9,7 +9,7 @@ import Button from "../../../Components/ui/Button.jsx";
 
 const JobDetail = () => {
     const {id} = useParams()
-    const job = site.featuredJobs.find((item) => item.id === id)
+    const job = site.findJobs.find((item) => item.id === id)
     if (!job) return <p className="p-4">Job not found.</p>
 
     const role = [{id: 'role', title: <Title text="About the role"/>, text: job.role}]
@@ -29,7 +29,7 @@ const JobDetail = () => {
 
 
 
-            <div className={'flex  mb-5 md:mt-[-10px] items-center gap-1'}>
+            <div className={'flex  mb-5 md:mt-[10px] items-center gap-1'}>
 
                 <p className="text-muted">{job.company}</p>
 
