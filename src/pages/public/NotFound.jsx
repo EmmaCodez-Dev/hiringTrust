@@ -6,7 +6,7 @@ const NotFound = () => {
 
     return (
         // Not Found Page
-        <main className="flex min-h-[100vh] items-center justify-center bg-paper px-4 py-10">
+        <main className="flex min-h-[100vh] items-center justify-center bg-paper px-5  pt-5">
             {/* Card Section */}
             <section className="w-full max-w-md rounded-2xl border border-line bg-white p-6 text-center md:p-10">
                 {/* Icon Section */}

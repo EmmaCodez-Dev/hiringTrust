@@ -37,7 +37,7 @@ const FindJobs = () => {
     )
 
     return (
-        <main className="min-h-screen bg-paper px-4 pb-10 md:px-12.5">
+        <main className="min-h-screen bg-paper px-5  pt-5 pb-10">
             {/* Sub-Heading Section */}
             <h1 className="pt-4 text-3xl font-bold text-ink">Find jobs</h1>
 

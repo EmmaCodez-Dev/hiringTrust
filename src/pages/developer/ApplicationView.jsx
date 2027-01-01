@@ -1,7 +1,7 @@
 
 const ApplicationView = () => {
   return (
-    <div>
+    <div className={'px-5  pt-5'}>
       
     </div>
   );

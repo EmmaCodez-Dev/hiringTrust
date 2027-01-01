@@ -1,7 +1,7 @@
 
 const Pricing = () => {
   return (
-    <div className={'bg-paper px-4 md:px-12.5'}>
+    <div className={'bg-paper px-5  pt-5'}>
       Pricing
     </div>
   );

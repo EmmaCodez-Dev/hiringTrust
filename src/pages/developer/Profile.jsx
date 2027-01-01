@@ -1,7 +1,7 @@
 
 const Profile = () => {
   return (
-    <main>
+    <main className={'px-5  pt-5'}>
       Profile
     </main>
   );

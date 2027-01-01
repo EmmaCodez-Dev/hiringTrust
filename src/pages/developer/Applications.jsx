@@ -1,7 +1,7 @@
 
 const Applications = () => {
   return (
-    <div>
+    <div className={'px-5  pt-5'}>
       Applications
     </div>
   );

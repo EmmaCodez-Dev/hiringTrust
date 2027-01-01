@@ -26,7 +26,7 @@ const Header = ({isDashboard = false}) => {
         <header className={`sticky top-0 z-50 flex shrink-0 items-center justify-between gap-3 bg-ink p-4 text-paper md:px-12.5 ${isDashboard ? '' : 'h-18'}`}>
             {/* Left Section */}
             <Link to="/">
-                <img src={site.logo} alt="HiringTrust" className="h-10 w-auto"/>
+                <img src={site.logo} alt="HiringTrust" className="h-7 md:h-10 w-auto"/>
             </Link>
 
             {/* Right Section */}

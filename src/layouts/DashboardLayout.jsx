@@ -1,11 +1,9 @@
 import {useEffect, useRef} from 'react'
 import {NavLink, Outlet, useLocation} from 'react-router-dom'
-import {Briefcase, House, MessageSquare, Search, Settings} from 'lucide-react'
 import Header from '../Components/layout/Header.jsx'
-import {dashboardNav, bottomTabs} from '../data/dashboardNav.js'
+import {bottomTabs, dashboardNav} from '../data/dashboardNav.js'
 import {useAuth} from '../context/AuthContext.jsx'
 
-const icons = {Dashboard: House, 'Find jobs': Search, Jobs: Briefcase, Applications: Briefcase, Applicants: Briefcase, Messages: MessageSquare, Settings}
 
 const DashboardLayout = () => {
 
@@ -52,14 +50,13 @@ const DashboardLayout = () => {
             </div>
 
             {/* Bottom Menu Section (phones) */}
-            <nav className="flex shrink-0 border-t border-line bg-white md:hidden">
+            <nav className="flex items-center justify-between border border-line bg-white px-4 md:hidden">
                 {tabs.map(({label, path}) => {
-                    const Icon = icons[label]
+
                     return (
                         <NavLink key={path} to={path} end={label === 'Dashboard'}
-                                 className={({isActive}) => `flex flex-1 flex-col items-center gap-1 py-2 text-[11px] ${isActive ? 'font-bold text-trust' : 'text-muted'}`}>
-                            <Icon size={20}/>
-                            {label}
+                                 className={({isActive}) => ` py-4 text-[13px] ${isActive ? 'font-bold text-trust' : 'text-muted'}`}>
+                            {label === 'Dashboard' ? 'Home' : label}
                         </NavLink>
                     )
                 })}

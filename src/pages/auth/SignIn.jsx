@@ -35,7 +35,6 @@ const SignIn = () => {
             const {password, ...safeUser} = user
             login(safeUser)
             toast.success('Welcome back!')
-            navigate(user.role === 'employer' ? '/employer' : '/developer', {replace: true})
             navigate(location.state?.from || `/${user.role}`, {replace: true})
         } catch (err) {
             setError(err.message)

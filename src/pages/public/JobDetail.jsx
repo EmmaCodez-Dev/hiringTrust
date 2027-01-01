@@ -6,6 +6,7 @@ import ListCard from '../../Components/ui/ListCard.jsx'
 import Verified from '../../Components/ui/Verified.jsx'
 import Title from '../../Components/ui/Title.jsx'
 import formatMoney from '../../data/formatMoney.js'
+import BackButton from "../../Components/ui/BackButton.jsx";
 
 
 const JobDetail = () => {
@@ -52,9 +53,10 @@ const JobDetail = () => {
     }]
 
     return (
-        <main className="min-h-screen bg-paper px-4 py-8 md:px-12.5">
-            {/* Back Section */}
-            <Link to={user?.role === 'developer' ? '/developer/find-jobs' : '/find-jobs'}className="text-trust">Back</Link>
+        <main className="min-h-screen bg-paper px-5  pt-5">
+            {/* BackButton Section */}
+
+            <BackButton to={user?.role === 'developer' ? '/developer/find-jobs' : '/find-jobs'}/>
 
             {/* Info Section */}
             <h1 className="mt-4 text-2xl font-bold text-ink">{job.title}</h1>
