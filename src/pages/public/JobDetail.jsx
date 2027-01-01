@@ -1,68 +1,89 @@
-import {useParams, Link} from 'react-router-dom'
-import {site} from '../../data/site.js'
-import Title from "../../Components/ui/Title.jsx";
-import ListCard from "../../Components/ui/ListCard.jsx";
+import {useAuth} from '../../context/AuthContext.jsx'
+import {useEffect, useState} from 'react'
+import {Link, useNavigate, useParams} from 'react-router-dom'
+import {API} from '../../data/api.js'
+import ListCard from '../../Components/ui/ListCard.jsx'
+import Verified from '../../Components/ui/Verified.jsx'
+import Title from '../../Components/ui/Title.jsx'
+import formatMoney from '../../data/formatMoney.js'
 
-import Verified from "../../Components/ui/Verified.jsx";
-// import formatMoney from '../../../data/formatMoney.js'
-import Button from "../../Components/ui/Button.jsx";
 
 const JobDetail = () => {
+    const {user} = useAuth()
+    const base = user?.role === 'developer' ? '/developer/find-jobs' : '/jobs'
+    const navigate = useNavigate()
     const {id} = useParams()
-    const job = site.findJobs.find((item) => item.id === id)
-    if (!job) return <p className="p-4">Job not found.</p>
+    const [job, setJob] = useState(null)
+    const [error, setError] = useState('')
+    const [loading, setLoading] = useState(true)
 
-    const role = [{id: 'role', title: <Title text="About the role"/>, text: job.role}]
-    const details = [{id: 'details', title: <Title text="Details"/>, text: job.details}]
-
-
-    return (<main className="h-[600px] bg-paper px-4 py-8 md:h-screen md:px-12.5">
-        {/* Back Section */}
+    // Logged In validation
+    const [isLoggedIn, setIsLoggedIn] = useState(true)
 
 
-        {/* Info Section */}
-        <h1 className="mt-4 text-2xl font-bold text-ink">{job.title}</h1>
+    // Fetch Section
+    useEffect(() => {
+        const fetchJob = async () => {
+            setLoading(true)
+            setError('')
 
-        {/* Apply Section */}
+            try {
+                const res = await fetch(`${API.jobs}/${id}`)
+                if (!res.ok) throw new Error('Job not found.')
+                setJob(await res.json())
+            } catch (err) {
+                setError(err.message)
+            } finally {
+                setLoading(false)
+            }
+        }
 
-        <section className={'items-centerjustify-between mt3 md:mt-0 md:flex md:fle justify-between'}>
+        fetchJob()
+    }, [id])
 
+    if (loading) return <p className="min-h-screen p-4 text-muted">Loading job...</p>
+    if (error) return <p className="min-h-screen p-4 text-danger">{error}</p>
 
+    const jobRole = [{id: 'role', title: <Title text="About the role"/>, text: job.role}]
+    const jobDetails = [{
+        id: 'details',
+        title: <Title text="Details"/>,
+        text: `${formatMoney(job.pay, job.currency)} a month. ${job.details}`,
+    }]
 
-            <div className={'flex  mb-5 md:mt-[10px] items-center gap-1'}>
+    return (
+        <main className="min-h-screen bg-paper px-4 py-8 md:px-12.5">
+            {/* Back Section */}
+            <Link to={user?.role === 'developer' ? '/developer/find-jobs' : '/find-jobs'}className="text-trust">Back</Link>
 
-                <p className="text-muted">{job.company}</p>
+            {/* Info Section */}
+            <h1 className="mt-4 text-2xl font-bold text-ink">{job.title}</h1>
 
-                {job.isVerified &&
-                    <Verified/>
-                }
-            </div>
+            <section className="md:flex md:items-center md:justify-between">
+                {/* Company Section */}
+                <div className="flex items-center gap-2">
+                    <p className="text-muted">{job.company}</p>
+                    {job.isVerified && <Verified/>}
+                </div>
 
-            <Link to="/sign-in" className={' mt-3 md:mt-0'}>
-                <Button>Apply now</Button>
-            </Link>
-        </section>
+                {/* Apply Section */}
+                <Link to={`${base}/${id}/apply`} className="mt-3 inline-block rounded-lg bg-trust px-4 py-2 font-semibold text-white md:mt-0">
+                    Apply now
+                </Link>
 
+            </section>
 
-        <article className="md:flex md:gap-4">
+            {/* Cards Section */}
+            <article className="md:flex md:gap-4">
+                <div className="flex w-full flex-col *:flex-1 *:justify-start md:w-1/2">
+                    <ListCard rows={jobRole}/>
+                </div>
+                <div className="flex w-full flex-col *:flex-1 *:justify-start md:w-1/2">
+                    <ListCard rows={jobDetails}/>
+                </div>
+            </article>
+        </main>
+    )
+}
 
-            <div className={'flex w-full flex-col *:flex-1 *:justify-start md:w-1/2'}>
-
-                <ListCard rows={role}/>
-
-            </div>
-            <div className={'flex w-full flex-col *:flex-1 *:justify-start md:w-1/2'}>
-
-                <ListCard rows={details}/>
-            </div>
-        </article>
-
-
-        {/*salary*/}
-        {/*<p className="mt-2 font-bold">{formatMoney(job.pay, job.currency)} a month</p>*/}
-
-
-    </main>);
-};
-
-export default JobDetail;
+export default JobDetail

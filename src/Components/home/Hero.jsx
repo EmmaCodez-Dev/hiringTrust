@@ -37,7 +37,7 @@ const Hero = () => {
                 <span>
 
                     <span className={'flex items-center gap-1'}>
-                        <h2 className={'text-[20px] font-bold text-ink'}>Ada Obi  </h2
+                        <h2 className={'text-[20px] font-bold text-ink'}>Emma Codez  </h2
                         >
                      <Verified/>
                     </span>

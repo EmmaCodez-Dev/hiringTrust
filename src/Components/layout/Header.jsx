@@ -1,49 +1,69 @@
 import {useState} from 'react'
 import {Menu, X} from 'lucide-react'
-import {site} from "../../data/site.js";
-import {Link, NavLink} from 'react-router-dom'
-import { useAuth } from "../../context/AuthContext.jsx";
+import {Link, NavLink, useNavigate} from 'react-router-dom'
+import {site} from '../../data/site.js'
+import {useAuth} from '../../context/AuthContext.jsx'
 
-const Header = () => {
-    const { user, logout } = useAuth();
+const Header = ({isDashboard = false}) => {
+    const {user, logout} = useAuth()
+    const navigate = useNavigate()
     const [isOpen, setIsOpen] = useState(false)
+    const name = user?.fullName || 'Guest'
 
+    const handleLogout = () => {
+        navigate('/')
+        logout()
+    }
+    const publicLinks = site.nav
+        .filter((item) => !(user && item.id === 'forEmployers'))
+        .map((item) =>
+            user && item.id === 'signIn'
+                ? {...item, label: 'Dashboard', path: `/${user.role}`}
+                : item
+        )
     return (
-        
         // Navbar Section
-        <header className="bg-ink  z-50 p-4 text-paper md:flex md:items-center md:justify-between md:px-12.5  sticky top-0">
-            <div className="flex items-center justify-between">
-                <Link to={'/'}>
-                    <img src={site.logo} alt="logo" className={'w-35 md:w-45 '}/>
+        <header className={`sticky top-0 z-50 flex shrink-0 items-center justify-between gap-3 bg-ink p-4 text-paper md:px-12.5 ${isDashboard ? '' : 'h-18'}`}>
+            {/* Left Section */}
+            <Link to="/">
+                <img src={site.logo} alt="HiringTrust" className="h-10 w-auto"/>
+            </Link>
 
-                </Link>
-                <button
-                    type="button"
-                    className="md:hidden"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-expanded={isOpen}
-                >
-                    {isOpen ? <X size={35}/> : <Menu size={35}/>}
-                </button>
-            </div>
+            {/* Right Section */}
+            {isDashboard ? (
+                <div className="flex min-w-0 items-center gap-3">
 
-            {/* Links Section */}
+                    <Link to={`/${user?.role}/profile`} className="flex min-w-0 items-center gap-2">
+                        {user?.fullName
+                            && <p>{user.fullName}</p>
+                           }
 
-            <nav className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 top-full z-50 w-full flex-col gap-1 bg-ink p-4 md:static md:flex md:w-auto md:flex-row md:gap-3 md:p-0`}>
+                    </Link>
 
+                </div>
+            ) : (
+                <>
+                    <button type="button" className="cursor-pointer md:hidden" aria-label="Menu" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+                        {isOpen ? <X size={35}/> : <Menu size={35}/>}
+                    </button>
 
-                {site.nav.map(({label, path}, id) => (
-                    <NavLink
-                        to={path}
-                        key={id}
-                        onClick={() => setIsOpen(false)}
-                        className={({isActive}) => `${isActive ? 'bg-trust rounded-[10px] py-2 px-2 md:bg-transparent md:rounded-none md:border-b-2 md:border-active'  : 'md:opacity-75 md:hover-link'} py-2 px-2 `}>
-                        {label}
-                    </NavLink>
-                ))}
-
-
-            </nav>
+                    {/* Links Section */}
+                    <nav className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 top-full w-full flex-col gap-1 bg-ink p-4 md:static md:flex md:w-auto md:flex-row md:gap-3 md:p-0`}>
+                        {publicLinks.map(({label, path}) => (
+                            <NavLink
+                                key={path}
+                                to={path}
+                                onClick={() => setIsOpen(false)}
+                                className={({isActive}) =>
+                                    `rounded-[10px] p-2 md:rounded-none md:border-b-2 ${isActive ? 'bg-trust md:border-active md:bg-transparent' : 'md:border-transparent md:opacity-75'}`
+                                }
+                            >
+                                {label}
+                            </NavLink>
+                        ))}
+                    </nav>
+                </>
+            )}
         </header>
     )
 }

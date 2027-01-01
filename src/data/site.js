@@ -1,8 +1,13 @@
 import logo from '../assets/images/logo/logo.webp'
 import icon from '../assets/images/logo/icon.webp'
+import avatar from '../assets/images/logo/avatar.webp'
 
 export const site = {
-    brandName: 'HiringTrust', icon, logo, nav: [{id: 'home', label: 'Home', path: '/'}, {id: 'findJob', label: 'Find jobs', path: '/find-jobs'}, {id: 'forEmployers ', label: 'For employers', path: '/for-employers'}, {id: 'pricing', label: 'Pricing', path: '/pricing'}, {id: 'signIn', label: 'Sign in', path: '/sign-in'},], //
+    brandName: 'HiringTrust', icon, logo,avatar,
+    //////////////////////////////////////////////////////////
+
+
+    nav: [{id: 'home', label: 'Home', path: '/'}, {id: 'findJob', label: 'Find jobs', path: '/find-jobs'}, {id: 'forEmployers ', label: 'For employers', path: '/for-employers'}, {id: 'pricing', label: 'Pricing', path: '/pricing'}, {id: 'signIn', label: 'Sign in', path: '/sign-in'},], //
     howItWorks: [{
         num: '1', title: 'Post or find a job', description: 'Every employer is checked first.',
     }, {

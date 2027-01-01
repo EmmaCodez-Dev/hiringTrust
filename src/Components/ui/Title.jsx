@@ -1,5 +1,5 @@
-const Title = ({text}) => {
-    return (<h3 className={'text-lg font-bold text-ink'}>{text}</h3>);
+const Title = ({text, size = 'text-lg'}) => {
+    return (<h3 className={`font-bold text-ink ${size}`}>{text}</h3>);
 };
 
 export default Title;

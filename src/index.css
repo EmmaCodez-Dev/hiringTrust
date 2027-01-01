@@ -7,7 +7,9 @@
     }
 
 }
-
+:root {
+    --header-height: 80px;
+}
 @theme {
     --font-sans: "Poppins", system-ui, sans-serif;
     --color-ink: #10233F;
@@ -39,3 +41,15 @@
         transition: 0.2s ease-in-out;
     }
 }
+@utility hover-dash {
+    transition: color 150ms, opacity 150ms;
+
+    &:hover {
+        background-color: var(--color-mint);
+        color: var(--color-trust);
+        opacity: 1;
+        transition: 0.2s ease-in-out;
+
+    }
+}
+
