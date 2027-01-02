@@ -12,6 +12,7 @@ import Interviews from '../pages/shared/Interviews.jsx'
 import Messages from '../pages/shared/Messages.jsx'
 import Notifications from '../pages/shared/Notifications.jsx'
 import Settings from '../pages/shared/Settings.jsx'
+import ApplicationView from "../pages/developer/ApplicationView.jsx";
 
 // Developer Routes Section
 const developerRoutes = (
@@ -22,12 +23,14 @@ const developerRoutes = (
             <Route path="find-jobs/:id" element={<JobDetail/>}/>
             <Route path="find-jobs/:id/apply" element={<ApplyForm/>}/>
             <Route path="find-jobs/:id/sent" element={<ApplicationSent/>}/>
+            <Route path={'applications/:id/view'} element={<ApplicationView/>}/>
             <Route path="applications" element={<Applications/>}/>
             <Route path="interviews" element={<Interviews/>}/>
             <Route path="messages" element={<Messages/>}/>
             <Route path="notifications" element={<Notifications/>}/>
             <Route path="profile" element={<Profile/>}/>
             <Route path="settings" element={<Settings/>}/>
+
         </Route>
     </Route>
 )

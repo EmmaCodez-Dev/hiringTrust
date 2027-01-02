@@ -4,7 +4,7 @@ import FeaturedJobs from "../../Components/home/FeaturedJobs.jsx";
 import ForEmployers from "../../Components/home/ForEmployers.jsx";
 
 const Home = () => {
-    return (<main className={' bg-paper px-5  pt-5'}>
+    return (<main className={' bg-paper '}>
         <Hero/>
         <HowItWork/>
         <FeaturedJobs/>
